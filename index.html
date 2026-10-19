@@ -148,13 +148,15 @@
 </header>
 
 <main>
-  <p class="updated">Last updated: May 25, 2026</p>
+  <p class="updated">Last updated: October 19, 2026</p>
 
   <!-- 1. Overview -->
   <div class="section">
     <h2>Overview</h2>
     <p>
-      Scribr (<strong>com.flexkit.scribr</strong>) is a voice recording and transcription app.
+      Scribr (<strong>com.flexkit.scribr</strong>) is a voice recording and transcription app
+      available on <strong>Android (Google Play)</strong> and <strong>iOS (Apple App Store)</strong>.
+      This policy applies to both platforms.
       Transcription runs <strong>entirely on your device</strong> using offline AI models
       (Whisper and Parakeet). Your audio is never sent to any server for processing.
     </p>
@@ -236,6 +238,12 @@
       may use your device's advertising ID and other signals to show relevant ads.
     </p>
     <p>
+      <strong>On iOS</strong>, the advertising identifier (IDFA) is only accessed if you grant
+      permission through Apple's App Tracking Transparency prompt. You can change this at any time in
+      <em>Settings &rarr; Privacy &amp; Security &rarr; Tracking</em>. If you decline, ads are not
+      personalized using your IDFA.
+    </p>
+    <p>
       Purchasing <strong>Remove Ads</strong> from the app permanently disables all advertising.
       No ad data is collected for premium users.
     </p>
@@ -250,8 +258,8 @@
     <h2>In-App Purchases</h2>
     <p>
       The only purchase available is <strong>Remove Ads</strong>, processed entirely by the
-      <strong>Google Play Store</strong>. Scribr does not collect or store any payment
-      information. Purchase receipts are verified locally through the Play Store.
+      <strong>Google Play Store</strong> (Android) or the <strong>Apple App Store</strong> (iOS). Scribr does not collect or store any payment
+      information. Purchase receipts are verified through the Play Store or App Store.
     </p>
   </div>
 
@@ -260,10 +268,10 @@
     <h2>App Permissions</h2>
     <table>
       <tr><th>Permission</th><th>Why it's needed</th></tr>
-      <tr><td>Microphone</td><td>Record audio for transcription</td></tr>
-      <tr><td>Storage (read)</td><td>Import existing audio files from your device</td></tr>
-      <tr><td>Internet</td><td>Ads, analytics, crash reporting</td></tr>
-      <tr><td>Notifications</td><td>Progress notifications for background transcription</td></tr>
+      <tr><td>Microphone (Android &amp; iOS)</td><td>Record audio for transcription</td></tr>
+      <tr><td>Storage (Android) / Files access (iOS)</td><td>Import existing audio files from your device. On iOS, only files you explicitly select are accessed.</td></tr>
+      <tr><td>Internet</td><td>Ads, analytics, crash reporting (network access on iOS)</td></tr>
+      <tr><td>Notifications</td><td>Progress notifications for background transcription (on iOS, shown only if you allow notifications)</td></tr>
     </table>
   </div>
 
@@ -271,7 +279,7 @@
   <div class="section">
     <h2>Data Retention</h2>
     <ul>
-      <li><strong>Local data:</strong> Retained until you delete a recording or uninstall the app.</li>
+      <li><strong>Local data:</strong> Retained until you delete a recording or uninstall the app (Android or iOS).</li>
       <li><strong>Analytics &amp; crash data:</strong> Retained by Google for up to 14 months per
           Google's standard retention policy.</li>
     </ul>
