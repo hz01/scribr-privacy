@@ -176,6 +176,11 @@
       <li>Recordings are saved in the app's private documents directory.</li>
       <li>Deleting a recording from the app permanently removes the file from your device.</li>
       <li>Uninstalling the app removes all stored recordings.</li>
+      <li>Imported audio files are copied into the app's private storage.</li>
+      <li><strong>Optional password encryption:</strong> you can turn on encryption in Settings. Audio
+          files are then encrypted on your device using a key derived from your password (Argon2id with
+          AES-GCM). Your password is never stored or sent anywhere. If you forget it, encrypted data
+          cannot be recovered.</li>
     </ul>
   </div>
 
@@ -187,7 +192,49 @@
       models running on your device. No audio or text is sent to any external AI service.
     </p>
     <p>
-      Transcription text is stored in a local SQLite database on your device.
+      Transcription text is stored in a local SQLite database on your device. When password
+      encryption is enabled, this database is encrypted (SQLCipher) with a key derived from your password.
+    </p>
+    <p>
+      Translation and language detection also run on your device, using Google ML Kit.
+    </p>
+  </div>
+
+  <!-- Model Downloads -->
+  <div class="section">
+    <h2>Model Downloads</h2>
+    <p>
+      Before the first transcription or translation, the app downloads the model files it needs:
+    </p>
+    <ul>
+      <li><strong>Speech models</strong> (Whisper and Parakeet) are downloaded from
+          Hugging Face (huggingface.co) when you choose to install them.</li>
+      <li><strong>Translation models</strong> are downloaded from Google ML Kit the first time you use a
+          language pair.</li>
+    </ul>
+    <p>
+      These requests transfer model files only. Your recordings and transcripts are never uploaded.
+      Like any internet request, these hosts can see your IP address and standard request information.
+    </p>
+  </div>
+
+  <!-- App Lock -->
+  <div class="section">
+    <h2>App Lock</h2>
+    <p>
+      You can optionally lock Scribr with Face ID, Touch ID, or your device's fingerprint unlock.
+      Authentication is handled entirely by your device's operating system. Scribr only receives a
+      pass or fail result. It never accesses or stores your biometric data.
+    </p>
+  </div>
+
+  <!-- Backups -->
+  <div class="section">
+    <h2>Backups &amp; Export</h2>
+    <p>
+      You can export your recordings and transcriptions as a backup file (ZIP). Backups can be
+      protected with a password. The file is handed to your device's share sheet, so where it goes
+      after that is up to you.
     </p>
   </div>
 
@@ -268,10 +315,12 @@
     <h2>App Permissions</h2>
     <table>
       <tr><th>Permission</th><th>Why it's needed</th></tr>
-      <tr><td>Microphone (Android &amp; iOS)</td><td>Record audio for transcription</td></tr>
-      <tr><td>Storage (Android) / Files access (iOS)</td><td>Import existing audio files from your device. On iOS, only files you explicitly select are accessed.</td></tr>
-      <tr><td>Internet</td><td>Ads, analytics, crash reporting (network access on iOS)</td></tr>
-      <tr><td>Notifications</td><td>Progress notifications for background transcription (on iOS, shown only if you allow notifications)</td></tr>
+      <tr><td>Microphone</td><td>Record audio for transcription (Android &amp; iOS)</td></tr>
+      <tr><td>Photo Library (iOS) / Storage (Android)</td><td>Import audio files and restore backups</td></tr>
+      <tr><td>Face ID / Fingerprint</td><td>Optional app lock. Biometric data stays with your device's operating system.</td></tr>
+      <tr><td>Internet</td><td>Model downloads, ads, analytics, crash reporting</td></tr>
+      <tr><td>Notifications</td><td>Progress for background transcription and model downloads</td></tr>
+      <tr><td>App Tracking (iOS)</td><td>Asks before any ad personalization. Choose "Ask App Not to Track" to decline.</td></tr>
     </table>
   </div>
 
