@@ -158,7 +158,7 @@
       available on <strong>Android (Google Play)</strong> and <strong>iOS (Apple App Store)</strong>.
       This policy applies to both platforms.
       Transcription runs <strong>entirely on your device</strong> using offline AI models
-      (Whisper and Parakeet). Your audio and transcripts are never sent to any server for processing.
+      (Whisper, Parakeet and Cohere Transcribe). Your audio and transcripts are never sent to any server for processing.
     </p>
     <p>
       Under the EU General Data Protection Regulation (GDPR) and applicable privacy laws, the data controller is:
@@ -196,7 +196,7 @@
   <div class="section">
     <h2>Transcriptions &amp; Translation</h2>
     <p>
-      Transcription is performed locally by the <strong>Whisper</strong> and <strong>Parakeet</strong>
+      Transcription is performed locally by the <strong>Whisper</strong>, <strong>Parakeet</strong> and <strong>Cohere Transcribe</strong>
       models running on your device. No audio or text is sent to any external AI service.
     </p>
     <p>
@@ -210,6 +210,28 @@
     </p>
   </div>
 
+  <!-- Speakers -->
+  <div class="section">
+    <h2>Who Said What (Speaker Detection)</h2>
+    <p>
+      If you use <strong>Find speakers</strong>, Scribr compares the voices within one recording on your device to
+      label the parts as Speaker 1, Speaker 2 and so on. It does not know or look up who the people are.
+    </p>
+    <ul>
+      <li>The voice comparison data exists only while the detection runs. It is not saved and never sent.</li>
+      <li>Only the labels, and names you type in yourself, are saved with the transcript on your device.</li>
+    </ul>
+  </div>
+
+  <!-- Video captions -->
+  <div class="section">
+    <h2>Video Captions</h2>
+    <p>
+      If you add captions to a video, the video is read, transcribed and written on your device. Scribr receives only
+      the video you choose. The captioned video is saved to your gallery or shared only when you tap the button for it.
+    </p>
+  </div>
+
   <!-- Model Downloads -->
   <div class="section">
     <h2>Model Downloads</h2>
@@ -217,7 +239,7 @@
       Before your first transcription or translation, the app downloads the model files it needs:
     </p>
     <ul>
-      <li><strong>Speech models</strong> (Whisper and Parakeet) are downloaded from
+      <li><strong>Speech models</strong> (Whisper, Parakeet, Cohere Transcribe) and the models for telling speakers apart are downloaded from
           <strong>Hugging Face</strong> (<code>huggingface.co</code>) when you choose to install them.</li>
       <li><strong>Translation models</strong> are downloaded from <strong>Google ML Kit</strong> the first
           time you use a language pair.</li>
@@ -245,6 +267,25 @@
       You can export your recordings and transcriptions as a backup file (ZIP) or export transcripts
       in document formats. Backups can be protected with a password. Exported files are handed to your
       device's share sheet or file picker, so where they go after that is up to you.
+    </p>
+  </div>
+
+  <!-- Choice -->
+  <div class="section">
+    <h2>Your Choice: Usage Statistics and Crash Reports</h2>
+    <p>
+      Scribr sends usage statistics and crash reports only as you allow:
+    </p>
+    <ul>
+      <li><strong>In the EEA, the UK and Switzerland,</strong> nothing is sent until you answer the question
+          "Help improve Scribr?" with yes. If you say no, nothing is sent.</li>
+      <li><strong>In other countries,</strong> they are on until you turn them off.</li>
+      <li><strong>Change it anytime</strong> in <em>Settings &rarr; Share usage and crash reports</em>. When you turn it
+          off, sending stops at once, reports not yet sent are deleted and your random app ID is reset.</li>
+    </ul>
+    <p>
+      To know whether to ask, the app looks at your phone's country setting and time zone. It does not use your location.
+      Your recordings and transcripts are never included. This applies from version 1.5.0; older versions do not have this switch, so please update.
     </p>
   </div>
 
@@ -358,7 +399,8 @@
       <tr><td>Speech/translation model download &amp; Remote Config sale check</td><td>Legitimate interest in delivering requested features and current offers (Art. 6(1)(f))</td></tr>
       <tr><td>Opt-in offer notifications (FCM / APNs)</td><td>Your explicit consent (Art. 6(1)(a)) — withdrawable anytime</td></tr>
       <tr><td>Advertising &amp; ad personalization (AdMob / UMP / ATT)</td><td>Your consent via UMP / ATT where required (Art. 6(1)(a)), or legitimate interest where limited non-personalized ads apply</td></tr>
-      <tr><td>Crashlytics, ML Kit telemetry &amp; pseudonymous Analytics</td><td>Legitimate interest in app stability, security and performance (Art. 6(1)(f)), or consent where required by local law</td></tr>
+      <tr><td>Crashlytics &amp; pseudonymous Analytics</td><td>Your consent in the EEA, the UK and Switzerland (Art. 6(1)(a)), withdrawable anytime in Settings; elsewhere legitimate interest in app stability and improvement (Art. 6(1)(f))</td></tr>
+      <tr><td>ML Kit telemetry</td><td>Legitimate interest in working translation and language detection (Art. 6(1)(f))</td></tr>
     </table>
   </div>
 
@@ -427,7 +469,7 @@
       <li><strong>Erasure:</strong> delete recordings from within the app and Trash at any time, or email us to request deletion of applicable service data.</li>
       <li><strong>Restriction &amp; Objection:</strong> ask to restrict or object to processing based on legitimate interests.</li>
       <li><strong>Portability:</strong> export all recordings and transcriptions using the Export as ZIP feature or document export.</li>
-      <li><strong>Withdraw consent:</strong> turn off offer notifications in Settings or change ad consent in <em>Settings &rarr; Privacy choices</em> (or iOS Tracking settings) at any time.</li>
+      <li><strong>Withdraw consent:</strong> turn off <em>Share usage and crash reports</em> or offer notifications in Settings, or change ad consent in <em>Settings &rarr; Privacy choices</em> (or iOS Tracking settings) at any time.</li>
       <li><strong>Lodge a complaint:</strong> file a complaint with a supervisory data protection authority—in France, the <strong>CNIL</strong> (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>), or your local EEA/UK authority.</li>
     </ul>
   </div>
